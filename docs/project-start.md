@@ -1,7 +1,7 @@
 ---
 doc: project-start
 status: draft
-updated: YYYY-MM-DD
+updated: 2026-12-17
 ---
 
 # Project Start
@@ -12,7 +12,7 @@ updated: YYYY-MM-DD
 
 One stage = one review and one commit. Tick a stage in its own commit, after the product owner approves it.
 
-- [ ] **S1 — Product overview:** `docs/00-product/overview.md`
+- [x] **S1 — Product overview:** `docs/00-product/overview.md`
 - [ ] **S2 — Project guide and terms:** `CLAUDE.md`, `docs/00-product/glossary.md`, `docs/00-product/open-questions.md`, and the table below
 - [ ] **S3 — Technology:** `docs/02-architecture/overview.md`, ADRs in `docs/03-decisions/`
 - [ ] **S4 — Data, access and rules:** the other documents in `docs/02-architecture/` that this project uses

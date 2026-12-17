@@ -1,7 +1,7 @@
 ---
 doc: product-overview
 version: 1.0
-status: draft
+status: approved
 updated: 2026-12-17
 owner: Priom Bhowmik (product owner)
 ---
@@ -28,7 +28,7 @@ owner: Priom Bhowmik (product owner)
 Every feature, design and technical decision must respect these points. If a request conflicts with them, stop and ask the product owner.
 
 1. **A portfolio, not a SaaS.** The site presents Priom Bhowmik's work to employers, clients and readers. It has no visitor accounts and takes no payments.
-2. **All content is controlled by the admin.** Content can be changed from the Admin Portal at any time, without a code deployment.
+2. **All content is controlled by the admin.** Content can be changed from the Admin Portal at any time, without a code deployment. The only exception is fixed interface text (see §5.10).
 3. **Every page has a clear call to action.** A visitor always knows the next step.
 4. **English only.** The site has no other language.
 5. **Confidential work stays confidential.** For work under an NDA, the client's name and screenshots must never be published.
@@ -80,7 +80,7 @@ None.
 - **Login:** Admin only: email and password, plus two-factor authentication.
 - **Email verification:** Not needed for the admin account.
 - **Age or country limits:** None.
-- **Account deletion and a copy of their data:** The admin account cannot be deleted. Visitors can ask for a copy or the deletion of their data (contact messages, subscriber email, call bookings), and the admin does it. After deletion, nothing is kept, except anonymous numbers (no name or email) and existing backups until they expire.
+- **Account deletion and a copy of their data:** The admin account cannot be deleted. Visitors can ask for a copy or the deletion of their data (contact messages, subscriber email, call bookings), and the admin does it. After deletion, nothing is kept, except anonymous numbers (no name or email) and existing backups until they expire. The admin also deletes, by hand, the emails of that visitor in their own mailbox.
 
 ---
 
@@ -95,6 +95,25 @@ There is no User Portal, because visitors have no accounts.
 
 **Platform:** Responsive website, designed mobile-first, with light and dark mode (the default follows the visitor's system setting). There is no mobile app. The Admin Portal is designed mainly for desktop, but reading messages and making small edits must also work on a phone.
 
+### Pages of the Public Website
+
+| Page | What it shows |
+|---|---|
+| **Home** | A short version of the other pages: name, headline, short bio, photo, time zone, main buttons, featured skills, projects, products, services and testimonials, and the latest blog posts |
+| **About** | The owner's story, photo, experience, education, skills by category, and the CV download |
+| **Projects** | The list of projects, with filters (§5.2) |
+| **Case Study** | One page per case study (§5.2) |
+| **Products** | The owner's own products (§5.3) |
+| **Services** | Services, work process, packages, testimonials, FAQ and "Book a call" (§5.4, §5.5) |
+| **Blog** | The list of posts, and one page per post (§5.7) |
+| **Contact** | Contact form, contact details and the booking calendar (§5.6, §5.9) |
+| **Resume** | The CV as a web page, and the CV download (§5.1) |
+| **Privacy** | Which visitor data the site stores and why, and how a visitor can ask for a copy or the deletion of it (§5.10) |
+
+Every page has a header with the menu, and a footer with the social links, the link to the Privacy page and, once it is released, the newsletter box. The "Available for work" badge is shown when it is on (§5.1). An address that does not exist shows the 404 page. Which page comes in which release: §9.
+
+### Language and notifications
+
 **Language:** English only, on the Public Website, in the Admin Portal and in all emails.
 
 **Notifications:** Email only. No SMS, push or chat-app messages.
@@ -106,7 +125,18 @@ There is no User Portal, because visitors have no accounts.
 | Confirmed subscribers only | Newsletter |
 
 - The admin gets no email for a new subscriber. The number of subscribers is shown in the Admin Portal.
-- The admin can change the email address that receives the admin notifications from the Admin Portal. There are two exceptions. Call booking emails: their address is changed in the booking service. Login emails: the password reset link and the "login blocked" email always go to the login email address, and the link to confirm a new login email goes to the new address. There are no on/off switches for single notifications.
+- The admin can change the email address that receives the admin notifications from the Admin Portal. There are three exceptions. The alert that the site is down: it comes from an external monitoring service, because a site that is down cannot send emails, and its address is changed in that service. Call booking emails: their address is changed in the booking service. Login emails: the password reset link and the "login blocked" email always go to the login email address, and the link to confirm a new login email goes to the new address. There are no on/off switches for single notifications.
+
+### Quality targets
+
+| Topic | Target |
+|---|---|
+| Speed (Public Website) | Lighthouse score of 90 or more in every category, and the main content visible (LCP) in less than 2.5 seconds |
+| Accessibility (Public Website) | WCAG 2.1 level AA |
+| Basic search engine optimization | Title, description and share tags on every page, a sitemap, a robots file, and structured data |
+| Backups | Every day: the database and the uploaded files. How long they are kept: deferred |
+
+The speed and accessibility targets do not apply to the Admin Portal.
 
 ---
 
@@ -137,6 +167,7 @@ Visitors see who the owner is, their skills and work history, and whether they a
 | "Available for work" badge | Shown when on, completely hidden when off. "Hire me" and "Book a call" work in both cases | Yes (on/off) |
 | CV download count | Every download counts, also repeated downloads by the same person. Only the date, time and source page are stored; no IP address or name | No |
 | Required fields | Profile: name, headline, email, time zone. Experience: company, role, start date. Education: institution, degree. Skill: name, category, level. Everything else is optional and is not shown when empty | No |
+| Optional fields | Profile: short bio (Home page), story (About page), photo, LinkedIn, GitHub, city and country. Experience: location, key achievements, end date. Education: period | Yes (the content) |
 | Current job | An experience without an end date shows "Present". More than one current job is allowed | Yes (per entry) |
 | Publishing | Changes to the profile, experience, education and skills go live as soon as they are saved. There are no drafts for them | No |
 | Contact details on the Resume page | Email, LinkedIn, GitHub, city and country. Never the phone number or full address | Yes (the details); which ones are shown is fixed |
@@ -162,7 +193,7 @@ Visitors see proof of the owner's work: a list of projects, and detailed case st
 #### How it works
 
 1. The admin creates a project as a draft, fills it in, and can add a case study to it.
-2. The admin publishes it immediately or schedules it.
+2. The admin checks the preview, and publishes the project immediately or schedules it.
 3. The project appears as a card on the Projects page: thumbnail, title, one-line description and tech tags. Featured projects also appear on the Home page.
 4. The visitor filters the projects by type and by tech.
 5. The visitor opens a case study: problem, my role, solution (with architecture and challenges), results, screenshots and stack. A project without a case study has only its card, with the live or repository link if there is one.
@@ -176,32 +207,39 @@ Visitors see proof of the owner's work: a list of projects, and detailed case st
 | Case study | Optional for every project | Yes (per project) |
 | Required to publish | Title, type, one-line description, cover image (not for a confidential project) and at least one tech tag. With a case study, also: problem, role, solution and results. Numbers in the results are optional | No |
 | Required for a draft | Title only | No |
+| Preview | Shows an unpublished project exactly as it will look on the site. Only the logged-in admin can open it | No |
+| Writing format of a case study | Markdown | No |
 | Confidential project | Client name, cover image, screenshots, live link and repository link are hidden. The card shows a generic image and the label "Confidential" | Yes (per project) |
-| Client name | A separate field that only the admin sees | Yes |
-| Client name check | A confidential project cannot be published while the client name appears in any of its texts or in its URL | No |
+| Client name | A separate field that only the admin sees. Required for a confidential project, also for a draft. It is the client for whom the work was done, not the owner's employer | Yes |
+| Other names of the client | Optional. Short forms or other spellings, e.g. "Acme" for "Acme Ltd". Only the admin sees them, and the client name check looks for them too | Yes (per project) |
+| Client name check | A confidential project cannot be published while the client name appears in any of its texts, in the descriptions (alt text) of its images or in its URL. How names are compared: §5.10 | No |
 | Own SaaS products | Can be in both Projects (how it was built) and Products (what it does), with links between the two | Yes |
 | Featured projects on the Home page | Maximum 3 | Yes (which projects); the maximum is fixed |
 | Order on the Projects page | Set by dragging | Yes |
 | Changed URL | The old link leads to the new one. For a confidential project, the old link shows the 404 page | No |
+| Diagrams | Uploaded as images, maximum 5 per project. They are counted separately from the screenshots | Yes (the images); the maximum is fixed |
 | Diagrams in a confidential project | Allowed. Before publishing, the admin must tick a box to confirm that nothing in the diagrams and texts identifies the client | No |
 | Scheduled publishing | Uses the admin's time zone (UTC+6). The schedule can be changed or cancelled until the project is published | Yes (per project) |
 | Editing a published project | Changes go live as soon as they are saved. There is no separate draft of the changes | No |
-| Images | JPG, PNG or WebP, maximum 5 MB each. Maximum 10 screenshots per project | Yes (the images); the limits are fixed |
+| Images | JPG, PNG or WebP, maximum 5 MB each. Maximum 10 screenshots per project. Every cover image, screenshot and diagram needs a description (alt text) | Yes (the images); the limits are fixed |
 | Filters | One type and one tech at the same time; a project must match both. A type or tag without a published project is not offered | No |
 
 #### Unusual cases
 
 - **Client name found in a confidential project:** the project is not published, and the admin sees an error.
+- **Making a project confidential without a client name, or emptying the client name of a confidential project:** the change is not saved, and the admin sees an error.
+- **Changing the client name or the other names of a confidential project:** the client name check runs again. If a name is found in public text, the change is not saved, and the admin sees an error.
 - **Making a published project confidential:** the client name check runs again. If the name is found, the change is not saved, and the admin sees an error. Once saved, the hidden details disappear from the site immediately, and direct links to the hidden images stop working.
 - **Scheduling with an empty required field, or for a time in the past:** not allowed; the admin sees an error.
 - **Emptying a required field of a published project:** the change is not saved, and the admin sees an error.
 - **Wrong image type or too large:** the admin sees an error, and the current image stays in place.
+- **An image without a description:** the admin sees an error, and the image is not added.
 - **No project matches the filters:** the page shows "No projects found" and a button to clear the filters.
 - **No published projects at all:** the Projects page shows a short message and a link to the Contact page.
 - **Featuring a 4th project:** not allowed; the admin sees an error.
 - **Fewer than 3 featured projects:** only those are shown. With none, the section on the Home page is hidden.
 - **Deleting a tech tag that a project uses:** not allowed.
-- **Unpublishing a project:** it becomes a draft again, and visitors see the 404 page.
+- **Unpublishing a project:** it becomes a draft again, and visitors see the 404 page. A featured project also stops being featured, so its place becomes free.
 - **Deleting a project:** the admin must confirm first. The deletion is permanent and cannot be undone.
 
 ### 5.3 Products
@@ -547,7 +585,7 @@ Used by the single admin only. The rules for each kind of content are in §5.1�
 
 #### Required capabilities
 
-- **Manage content:** profile, experience, education, skills, CV, projects, products, services, packages, work process, FAQ, testimonials and blog posts.
+- **Manage content:** profile, experience, education, skills, CV, projects, products, services, packages, work process, FAQ, testimonials, blog posts and the text of the Privacy page.
 - **Messages:** the inbox, the budget ranges and the auto-reply text (see §5.9).
 - **Newsletter:** drafts, sent newsletters and the subscriber list (see §5.8).
 - **Dashboard**, with these numbers and lists:
@@ -579,7 +617,10 @@ Used by the single admin only. The rules for each kind of content are in §5.1�
 | Visitor data requests | A search by email address shows all messages and the subscription of that person together. The admin can download them in one file, or delete them all at once. Call booking data is deleted separately in the booking service | No |
 | Changing the login email, password or two-factor device | Needs the current password and a two-factor code. A new email address works only after the admin presses the link sent to it. After a change, all other devices are logged out | No |
 | New recovery codes | The admin can make new codes at any time. The old codes then stop working | No |
-| Client name check | Runs on all public text of the site: projects, testimonials, blog posts, profile, experience, education, skills, products, services, packages, work process and FAQ, and on newsletters. Text inside the CV file and inside images is not checked; the admin checks it | No |
+| Client name check | Runs on all public text of the site: projects, testimonials, blog posts, profile, experience, education, skills, products, services, packages, work process, FAQ and the Privacy page, on image descriptions (alt text), and on newsletters. Text inside the CV file and inside images is not checked; the admin checks it | No |
+| How the client name check compares names | It looks for the client name and the other names (§5.2) of every confidential project, also of drafts. It looks for whole words, and capital and small letters are treated as the same | No |
+| Fixed interface text | Button names, menu items, form labels, errors and messages such as "No projects found" are fixed in the code. The admin cannot change them | No |
+| Title and description for search engines | Made automatically from the content of the page | No |
 | Activity log | None. Only the time and device of the last 10 logins are shown | No |
 
 #### What the admin can never do
@@ -601,6 +642,12 @@ Used by the single admin only. The rules for each kind of content are in §5.1�
 - **Leaving a page with unsaved changes:** the admin sees a warning first.
 - **Automatic logout is near:** a warning is shown 5 minutes before, and the admin can extend the session. If the admin is logged out, unsaved changes are lost.
 - **The same content is edited in two tabs or devices:** the later save is refused, and the admin sees that the content has changed in the meantime.
+
+---
+
+## 6. Revenue model
+
+Not applicable. The site has no revenue model: no plans, no prices to pay on the site and no payments (see §1 and §7).
 
 ---
 
@@ -648,7 +695,7 @@ Success is measured by how many people get in touch, not by the number of visits
 
 | Release | Includes |
 |---|---|
-| **MVP (v0.1)** | Profile and Career (§5.1), Projects and Case Studies with confidential mode (§5.2), Contact (§5.9). Pages: Home, About, Projects, Case Study, Contact and Resume. Basic search engine optimization. Admin Portal (§5.10) for these parts: content, message inbox, settings, login with two-factor authentication, and a small dashboard (visits, including visits from the links in job applications, CV downloads, and messages by subject). Backups, and alerts when the site is down, an error occurs or a backup fails |
+| **MVP (v0.1)** | Profile and Career (§5.1), Projects and Case Studies with confidential mode (§5.2), Contact (§5.9). Pages: Home, About, Projects, Case Study, Contact, Resume and Privacy. Basic search engine optimization and the quality targets (§4). Admin Portal (§5.10) for these parts: content, message inbox, settings, login with two-factor authentication, and a small dashboard (visits, including visits from the links in job applications, CV downloads, and messages by subject). Daily backups, and alerts when the site is down, an error occurs or a backup fails |
 | **Next (v0.2)** | Services and Packages (§5.4), Testimonials (§5.5), Call Booking (§5.6), Products (§5.3), with their parts of the Admin Portal and their dashboard numbers |
 | **Later** | Not scheduled, in this order: Blog (§5.7), with scheduled publishing for posts and projects; then Newsletter (§5.8), with the tool that finds, downloads and deletes all data of one visitor. Both with their parts of the Admin Portal and their dashboard numbers |
 
