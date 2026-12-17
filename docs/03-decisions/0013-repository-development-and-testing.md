@@ -21,13 +21,14 @@ One private GitHub repository with `backend/` and `frontend/`. Local development
 
 | Part | Tests | Style and static checks |
 |---|---|---|
-| Backend | Pest 5 | Pint, Larastan |
-| Website | Vitest, Playwright | ESLint, TypeScript |
+| Backend | Pest 5 | Pint, Larastan (level 6) |
+| Website | Vitest, Playwright with axe (accessibility) | Prettier with its Tailwind CSS plugin, ESLint, TypeScript |
 
 GitHub Actions runs all tests and checks on Linux for every pull request, with PostgreSQL and Redis.
 
 ## Consequences
 - Differences between Windows and Linux are found in GitHub Actions, not on the server.
 - Composer and Docker Desktop must be installed on the developer's computer. Docker Desktop is free for personal use and small businesses.
+- The end-to-end tests are part of the full test suite of every task, so they cover only the few main flows.
 - Private repositories have a monthly limit of free GitHub Actions minutes.
 - No real client name of a Confidential Project is written in code, tests, docs or commit messages, also in a private repository.

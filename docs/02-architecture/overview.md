@@ -22,7 +22,7 @@ Priorities: visitor privacy and confidential work first, then speed of the Publi
 | Hosting | One Hetzner server, Docker Compose | [ADR 0005](../03-decisions/0005-hosting-and-deployment.md) |
 | Backups | spatie/laravel-backup to Cloudflare R2, kept 30 days | [ADR 0007](../03-decisions/0007-backups.md) |
 | Local development | PHP and Node.js on Windows; PostgreSQL and Redis in Docker | [ADR 0013](../03-decisions/0013-repository-development-and-testing.md) |
-| Testing, code style & CI | Pest, Pint, Larastan; Vitest, Playwright, ESLint; GitHub Actions | [ADR 0013](../03-decisions/0013-repository-development-and-testing.md) |
+| Testing, code style & CI | Pest, Pint, Larastan; Vitest, Playwright with axe, Prettier, ESLint; GitHub Actions | [ADR 0013](../03-decisions/0013-repository-development-and-testing.md) |
 
 ## System diagram
 
