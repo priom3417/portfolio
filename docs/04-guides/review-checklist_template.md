@@ -1,0 +1,101 @@
+---
+doc: review-checklist
+status: draft
+updated: YYYY-MM-DD
+---
+
+<!-- Copy to review-checklist.md. Fill in "Product rules"; delete the items of documents this project does not use. -->
+
+# Review Checklist
+
+> **Purpose:** A yes/no checklist for reviewing the diff of one plan task before it is committed.
+
+## How to use
+
+1. Use this after each task in a plan ([workflow step 3](workflow.md)).
+2. Claude Code checks every item in the sections from Scope to Docs, before stopping. Every item must be **Yes** or **N/A**. A **No** is fixed first. If it cannot be fixed inside the task, Claude Code reports it, and there is no commit until the product owner decides.
+3. Claude Code does not list all the answers. It reports:
+   - how many items are Yes, N/A and No, and every No with its reason
+   - each item under Product rules, Data safety & privacy and AI honesty that applies to this task, and how it was checked (e.g. the test name)
+   - what the product owner should look at, and how to open it
+4. The product owner answers only the questions in [For the product owner](#for-the-product-owner). Any **No** → changes requested, no commit.
+
+## For the product owner
+
+- [ ] Does the change do what the task says, and nothing else?
+- [ ] Does the report show that the task's test and the full test suite pass?
+- [ ] If there is a screen: did you open it, and does it match the wireframe, in every UI language, on desktop and mobile?
+- [ ] Do you agree with everything the report asks you to look at?
+- [ ] If the spec or another doc changed, do you agree with the new text?
+
+## Scope
+
+- [ ] Does the change do only the work of this task in the plan? ([plan rule 4](../06-plans/README.md#rules))
+- [ ] Are all changed files part of this task (listed in the plan's "Files to create / change", or a doc update the [workflow](workflow.md) asks for)?
+- [ ] Is everything in the change backed by the approved spec, with no new requirements? ([plan rule 3](../06-plans/README.md#rules), CLAUDE.md rule 5)
+- [ ] Is the task free of any dependency on an `open` question? ([plan rule 6](../06-plans/README.md#rules), [open-questions.md](../00-product/open-questions.md))
+- [ ] Does every screen in the change match the spec's `## UI` section and its approved wireframe? ([design rules](../07-design/README.md#rules))
+
+## Product rules
+
+From CLAUDE.md "Non-negotiable product rules". One item for each rule, as a question that can be answered with yes or no, with a link to the full rule.
+
+- [ ] <Does the change keep rule 1?> (<link>)
+- [ ] Are all admin and user settings read from settings, never hard-coded? ([settings-registry.md](../02-architecture/settings-registry.md))
+- [ ] Is Feature Access checked through the dynamic feature-access system, with no hard-coded plan names? ([feature-access.md](../02-architecture/feature-access.md))
+
+## Naming
+
+- [ ] Do code, UI text and docs use the exact terms from [glossary.md](../00-product/glossary.md)?
+- [ ] If a glossary code name was confirmed or changed, is [glossary.md](../00-product/glossary.md) updated?
+
+## Data safety & privacy
+
+- [ ] Can a customer access only their own data? ([security-privacy.md](../02-architecture/security-privacy.md#access--data-isolation))
+- [ ] Are sensitive files in private storage, never publicly accessible? ([architecture: File storage](../02-architecture/overview.md#file-storage))
+- [ ] Is the change free of committed secrets, with config coming from `.env`? ([coding-standards.md](coding-standards.md))
+- [ ] Is personal data used only for disclosed purposes, and is new personal data in the [inventory](../02-architecture/security-privacy.md#personal-data-inventory)?
+- [ ] Do logs and background jobs contain only what is allowed? ([security-privacy: Logs](../02-architecture/security-privacy.md#logs))
+
+## AI honesty
+
+AI rules and use cases: [ai-guidelines.md](../02-architecture/ai-guidelines.md).
+
+- [ ] Is AI prevented from inventing facts? ([core rules](../02-architecture/ai-guidelines.md#core-rules))
+- [ ] Do all AI calls go through the AI service layer, never a provider SDK directly? ([architecture: AI integration](../02-architecture/overview.md#ai-integration))
+- [ ] Is confirmed information clearly separated from missing or estimated information?
+
+## Tests
+
+Test types and product rule tests: [testing-strategy.md](testing-strategy.md).
+
+- [ ] Does the test named in the task's "Proved by test" exist? If it is `manual`, was the check done and the reason written? ([plan rule 5](../06-plans/README.md#rules))
+- [ ] Does that test pass?
+- [ ] Do all existing tests still pass?
+- [ ] Does the task's `Covers:` line match the test, and is the plan's coverage table updated? ([testing-strategy.md](testing-strategy.md#principles))
+
+## Code quality
+
+- [ ] Does the change follow [coding-standards.md](coding-standards.md), with code, comments and commit message in English (except UI text in another language)?
+- [ ] Are database changes made only through migrations? ([coding-standards.md](coding-standards.md))
+- [ ] If a table was added or changed, does [data-model.md](../02-architecture/data-model.md) match it?
+- [ ] If the API changed, is the API documentation updated?
+- [ ] Were the style and linting tools run, and do they pass?
+- [ ] Does the change follow the [error handling](coding-standards.md#error-handling) rules?
+
+## Docs
+
+- [ ] Is the task ticked in the plan, with the plan's `updated` date changed? ([plan template](../06-plans/_template.md))
+- [ ] If this is the first or last task, are the statuses updated, also in the index tables? ([workflow.md](workflow.md))
+- [ ] If the change alters how a feature behaves, is its spec updated in the same change (CLAUDE.md rule 2), and the plan re-checked ([plan rule 8](../06-plans/README.md#rules))?
+- [ ] If a significant technical choice was made, is there an ADR in [03-decisions](../03-decisions/README.md)? (CLAUDE.md rule 4)
+- [ ] If a new undecided point came up, is it added to [open-questions.md](../00-product/open-questions.md)?
+- [ ] Is data in [05-reference](../05-reference/README.md) unchanged, unless the product owner provided it?
+
+## Review result
+
+Copy this into the task review:
+
+| Task | Result (approved / changes requested) | Notes |
+|---|---|---|
+| T<N> — <short title> | | |

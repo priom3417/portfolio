@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireframe: [Surface] app shell</title>
+<!-- Black-and-white wireframe. Copy to app-shell-[surface].html. Menu: ../information-architecture.md. Fill in MENU and ACCOUNT. Colors and fonts: ../visual-design.md (applied when the screen is built). -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 system-ui,sans-serif;color:#111;background:#ddd}
+button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{text-decoration:underline}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #111;outline-offset:2px}
+.review{background:#111;color:#fff;padding:12px 24px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.review div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.review button{border:1px solid #888;border-radius:4px;padding:3px 10px}
+.review button[aria-pressed=true]{background:#fff;color:#111}
+main{padding:20px 24px 48px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+h2{font-size:16px;margin-bottom:8px}
+.dw{flex:1 1 820px;min-width:0}.sc{overflow-x:auto}
+.logo{font-size:22px;font-weight:700}
+h1{font-size:24px;line-height:1.3}
+.app{background:#fff;border:2px solid #111;position:relative;overflow:hidden;height:640px}
+.desk{min-width:800px;display:grid;grid-template-columns:220px 1fr}
+.mob{width:375px;display:flex;flex-direction:column}
+.side{border-right:1px solid #111}.side .logo{height:60px;display:flex;align-items:center;padding:0 20px}
+.side nav{padding:8px;display:grid;gap:4px}
+.side nav button{min-height:44px;padding:0 12px;border-radius:4px;text-align:left}
+.side nav [aria-current]{background:#e4e4e4;font-weight:700}
+.top{height:60px;border-bottom:1px solid #111;display:flex;align-items:center;padding:0 16px;flex:none}
+.top button{margin-left:auto;min-height:44px;padding:0 10px}
+.body{padding:24px 16px;flex:1;overflow:auto}
+.mob>nav{display:flex;border-top:1px solid #111}
+.mob>nav button{flex:1;min-height:56px;font-size:12px;border-top:3px solid transparent}
+.mob>nav [aria-current]{font-weight:700;border-top-color:#111}
+.pop{position:absolute;top:60px;right:12px;width:240px;background:#fff;border:2px solid #111}
+.pop button{display:block;width:100%;min-height:44px;padding:0 14px;text-align:left;border-bottom:1px solid #bbb}
+.box{border:1px dashed #555;margin-top:16px;padding:20px 16px;color:#444;min-height:110px}
+</style></head><body>
+<div class="review" aria-label="Review controls, not part of the screen">
+ <strong>Wireframe: [Surface] app shell</strong>
+ <div data-k="pop"><span>Open</span><button data-v="">Nothing</button><button data-v="acct">Account menu</button></div>
+</div>
+<main><section class="dw"><h2>Desktop</h2><div class="sc"><div class="app desk" id="desk"></div></div></section>
+<section><h2>Mobile</h2><div class="app mob" id="mob"></div></section></main>
+<script>
+// Key, full name, short name for the mobile bottom bar (at most 5 items fit there).
+const MENU=[['one','[Menu item 1]','[Item 1]'],['two','[Menu item 2]','[Item 2]'],['three','[Menu item 3]','[Item 3]']];
+const ACCOUNT=['[Settings]','[Log out]'];
+const S={page:'one',pop:''};
+const nav=i=>`<nav aria-label="Main menu">${MENU.map(m=>`<button data-page="${m[0]}" ${S.page==m[0]?'aria-current="page"':''}>${m[i]}</button>`).join('')}</nav>`;
+function draw(){
+ const acct=`<button data-pop="acct" aria-expanded="${S.pop=='acct'}">Account</button>`;
+ const pop=S.pop?`<div class="pop">${ACCOUNT.map(a=>`<button>${a}</button>`).join('')}</div>`:'';
+ const body=`<div class="body"><h1>${MENU.find(m=>m[0]==S.page)[1]}</h1><div class="box">Page content: designed with its feature spec</div></div>`;
+ document.getElementById('desk').innerHTML=`<div class="side"><div class="logo">{{PROJECT_NAME}}</div>${nav(1)}</div><div><div class="top">${acct}</div>${body}</div>${pop}`;
+ document.getElementById('mob').innerHTML=`<div class="top"><span class="logo">{{PROJECT_NAME}}</span>${acct}</div>${body}${nav(2)}${pop}`;
+ document.querySelectorAll('.review button').forEach(b=>b.setAttribute('aria-pressed',S[b.parentNode.dataset.k]==b.dataset.v))}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const k=b.parentNode.dataset.k;
+ if(k)S[k]=b.dataset.v;else if('page' in b.dataset){S.page=b.dataset.page;S.pop=''}else if('pop' in b.dataset)S.pop=S.pop?'':b.dataset.pop;else return;
+ draw()});
+// Open a state directly, e.g. ?state=error
+new URLSearchParams(location.search).forEach((v,k)=>{if(k in S)S[k]=v});
+draw();
+</script></body></html>

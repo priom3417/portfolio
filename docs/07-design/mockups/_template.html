@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireframe: [Screen name]</title>
+<!-- Black-and-white wireframe. Copy to [feature]-[screen].html. Spec: ../../01-features/[feature].md. Replace every [text in square brackets]. If the surface has an app shell, use its menu and header. Colors and fonts: ../visual-design.md (applied when the screen is built). -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 system-ui,sans-serif;color:#111;background:#ddd}
+button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{text-decoration:underline}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #111;outline-offset:2px}
+.review{background:#111;color:#fff;padding:12px 24px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.review div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.review button{border:1px solid #888;border-radius:4px;padding:3px 10px}
+.review button[aria-pressed=true]{background:#fff;color:#111}
+main{padding:20px 24px 48px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+h2{font-size:16px;margin-bottom:8px}
+.dw{flex:1 1 820px;min-width:0}.sc{overflow-x:auto}
+.logo{font-size:22px;font-weight:700}
+h1{font-size:24px;line-height:1.3}
+.app{background:#fff;border:2px solid #111;height:640px;overflow:auto}
+.desk{min-width:800px}.mob{width:375px}
+.top{min-height:60px;border-bottom:1px solid #111;display:flex;align-items:center;padding:0 16px}
+.body{padding:24px 16px;max-width:640px;margin:0 auto}
+label{display:block;margin-top:14px}
+input{font:inherit;display:block;width:100%;min-height:44px;padding:0 12px;border:1px solid #111;border-radius:4px}
+.err{font-size:13px;font-weight:700;margin-top:4px}.err::before{content:"! "}
+.note{border:2px solid #111;padding:10px 12px;margin-top:16px;border-radius:4px}
+.btn{display:block;width:100%;margin-top:16px;min-height:44px;background:#111;color:#fff;border-radius:4px}
+.btn[disabled]{background:#777}
+.item{border:1px solid #111;border-radius:4px;padding:14px;margin-top:12px}
+</style></head><body>
+<div class="review" aria-label="Review controls, not part of the screen">
+ <strong>Wireframe: [Screen name]</strong>
+ <div data-k="lang"><span>UI language</span><button data-v="a">[Language 1]</button><button data-v="b">[Language 2]</button></div>
+ <div data-k="state"><span>State</span><button data-v="normal">Normal</button><button data-v="loading">Loading</button><button data-v="empty">Empty</button><button data-v="error">Error</button><button data-v="success">Success</button></div>
+</div>
+<main><section class="dw"><h2>Desktop</h2><div class="sc"><div class="app desk" id="desk"></div></div></section>
+<section><h2>Mobile</h2><div class="app mob" id="mob"></div></section></main>
+<script>
+// One button above for each state in the spec's UI section. Delete the language control if there is one UI language.
+const S={lang:'a',state:'normal'};
+const t=(a,b)=>S.lang=='a'?a:b;
+function content(){const s=S.state;
+ return `<h1>${t('[Title]','[Title, language 2]')}</h1>
+ ${s=='success'?`<p class="note" role="status">${t('[Success message]','[Success message, language 2]')}</p>`:''}
+ ${s=='empty'?`<p class="note">${t('[What is missing, and what the user can do next]','[The same, language 2]')}</p>`:`<div class="item">${t('[List item or card]','[List item or card, language 2]')}</div>`}
+ <label>${t('[Field]','[Field, language 2]')}<input></label>
+ ${s=='error'?`<p class="err">${t('[What is wrong, and how to fix it]','[The same, language 2]')}</p>`:''}
+ <button class="btn" ${s=='loading'?'disabled':''}>${s=='loading'?'◌ ':''}${t('[Main action]','[Main action, language 2]')}</button>`}
+function draw(){
+ for(const id of ['desk','mob'])document.getElementById(id).innerHTML=`<div class="top"><span class="logo">{{PROJECT_NAME}}</span></div><div class="body">${content()}</div>`;
+ document.querySelectorAll('.review button').forEach(b=>b.setAttribute('aria-pressed',S[b.parentNode.dataset.k]==b.dataset.v))}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const k=b.parentNode.dataset.k;
+ if(k)S[k]=b.dataset.v;else if('page' in b.dataset){S.page=b.dataset.page;S.pop=''}else if('pop' in b.dataset)S.pop=S.pop?'':b.dataset.pop;else return;
+ draw()});
+// Open a state directly, e.g. ?state=error
+new URLSearchParams(location.search).forEach((v,k)=>{if(k in S)S[k]=v});
+draw();
+</script></body></html>

@@ -1,0 +1,24 @@
+# If a framework starter kit brings its own .gitignore, add its rules here.
+# Never replace this file: .claude/ and CLAUDE.md belong in this repository.
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Dependencies & build output (add the ones of your stack)
+vendor/
+node_modules/
+dist/
+build/
+coverage/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
