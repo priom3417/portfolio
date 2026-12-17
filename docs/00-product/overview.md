@@ -134,7 +134,7 @@ Every page has a header with the menu, and a footer with the social links, the l
 | Speed (Public Website) | Lighthouse score of 90 or more in every category, and the main content visible (LCP) in less than 2.5 seconds |
 | Accessibility (Public Website) | WCAG 2.1 level AA |
 | Basic search engine optimization | Title, description and share tags on every page, a sitemap, a robots file, and structured data |
-| Backups | Every day: the database and the uploaded files. How long they are kept: deferred |
+| Backups | Every day: the database and the uploaded files. Each backup is kept for 30 days |
 
 The speed and accessibility targets do not apply to the Admin Portal.
 
@@ -720,7 +720,6 @@ Intentionally not decided yet. Do not assume answers. This table lists only the 
 | Brand colors and logo | Before the design starts |
 | Domain name | Before the MVP launch |
 | Which 3–5 projects become case studies, and which are confidential | Before the MVP launch |
-| How long backups are kept | Before the MVP launch |
 | Budget ranges in the contact form at the start | Before the MVP launch |
 | Who the testimonials will come from | Before v0.2 |
 | Days and hours for calls | Before v0.2 |

@@ -1,0 +1,33 @@
+# 0013: One repository, local development, tests and CI
+
+- **Date:** 2026-12-17
+- **Status:** accepted
+
+## Context
+The project has two applications and one developer, who works on Windows with 12 GB RAM. Tests and checks must run with one command ([CLAUDE.md](../../CLAUDE.md#commands)).
+
+## Options considered
+**Repository**
+1. **One private GitHub repository** for docs, backend and website. A change in the API and the website is one commit.
+2. **A public repository.** The code itself is proof of skill. Cost: the docs, and any mistake with confidential work, become public.
+3. **Two repositories.** Cost: each feature needs two branches and two pull requests.
+
+**Local development**
+1. **PHP and Node.js directly on Windows, only PostgreSQL and Redis in Docker.** Fast and light. Cost: small differences from the Linux server.
+2. **Everything in Docker.** Closest to the server. Cost: slow file access on Windows, and more memory.
+
+## Decision
+One private GitHub repository with `backend/` and `frontend/`. Local development with option 1.
+
+| Part | Tests | Style and static checks |
+|---|---|---|
+| Backend | Pest 5 | Pint, Larastan |
+| Website | Vitest, Playwright | ESLint, TypeScript |
+
+GitHub Actions runs all tests and checks on Linux for every pull request, with PostgreSQL and Redis.
+
+## Consequences
+- Differences between Windows and Linux are found in GitHub Actions, not on the server.
+- Composer and Docker Desktop must be installed on the developer's computer. Docker Desktop is free for personal use and small businesses.
+- Private repositories have a monthly limit of free GitHub Actions minutes.
+- No real client name of a Confidential Project is written in code, tests, docs or commit messages, also in a private repository.

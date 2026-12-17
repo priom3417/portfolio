@@ -31,6 +31,7 @@ Full list in [overview.md §1 and §7](docs/00-product/overview.md). The most im
 | Tech stack & system design | [docs/02-architecture/overview.md](docs/02-architecture/overview.md) |
 | Admin & user settings (never hard-code) | [docs/02-architecture/settings-registry.md](docs/02-architecture/settings-registry.md) |
 | Personal data, security & privacy | [docs/02-architecture/security-privacy.md](docs/02-architecture/security-privacy.md) |
+| API rules | [docs/02-architecture/api-conventions.md](docs/02-architecture/api-conventions.md) |
 | Database / data model | [docs/02-architecture/data-model.md](docs/02-architecture/data-model.md) |
 | Why a decision was made | [docs/03-decisions/README.md](docs/03-decisions/README.md) |
 | Implementation plans (per feature) | [docs/06-plans/README.md](docs/06-plans/README.md) |
