@@ -4,13 +4,20 @@
 
 0. **Pick** — take the next feature from [roadmap.md](../00-product/roadmap.md). Each roadmap item is one feature, with one spec and one plan. Every feature in its "Needs" must be done. Claude creates the branch `feature/<name>` from the latest `main`.
 1. **Spec** — `/new-feature <name>` → Claude drafts the spec, with an HTML wireframe for every new screen or layout change ([design rules](../07-design/README.md#rules)) → the product owner reviews both → status `approved` → commit. Before approval, every `open` question about this feature in [open-questions.md](../00-product/open-questions.md) must be decided, whatever its "Decide by" value. Only the product owner can leave one for later. It is then listed in the spec's "Open questions", and in the plan's "Blocked by" with the tasks it blocks.
-2. **Plan** — `/new-plan <name>` → Claude writes `docs/06-plans/<name>.md` from [_template.md](../06-plans/_template.md) → the product owner reviews → status `approved` → commit. Rules: [06-plans/README.md](../06-plans/README.md). Each significant technical choice in the plan gets its ADR now, approved with the plan. If one comes up during the build, Claude stops and asks, and its ADR goes into that task's commit.
+2. **Plan** — `/new-plan <name>` → Claude writes `docs/06-plans/<name>.md` from [_template.md](../06-plans/_template.md), in several sessions if it has more than 5 tasks ([plan rule 10](../06-plans/README.md#rules)) → the product owner reviews the whole plan → status `approved` → commit. Rules: [06-plans/README.md](../06-plans/README.md). Each significant technical choice in the plan gets its ADR now, approved with the plan. If one comes up during the build, Claude stops and asks, and its ADR goes into that task's commit.
 3. **Build, one task at a time** — `/next-task <name>` → Claude implements one task, runs its test and the full test suite, ticks the task in the plan, checks the [review checklist](review-checklist.md), then stops. The first task after approval also sets the spec and plan to `in-progress`.
    - The product owner reviews, using [review-checklist.md](review-checklist.md).
    - Approved → Claude commits (code, tick and doc updates in one commit), shows the next task, and waits for the product owner to confirm it.
    - Changes requested → Claude fixes, and the task is reviewed again.
 4. **Update docs** — part of the last task, before its review: fill in the spec's "Code locations", set the spec and plan to `done`, tick the ACs in the spec, and tick the item in the roadmap. A feature is `done` only when every AC in the plan's coverage table is `passing` or `checked`.
 5. **Merge** — after the last commit, Claude opens a pull request to `main` when the product owner asks. The product owner merges it before the next feature starts.
+
+**Questions before writing:** before Claude writes a spec, a plan or a part of a plan, it asks the product owner about everything that is unclear, undecided or in conflict. After the answers it checks again and asks the next round, until nothing is unclear. Then it sums up what it understood, and writes only after the product owner confirms.
+- Ask when the answer changes behaviour, a task or a test, or when docs or code conflict. Do not ask what the docs or the code already answer.
+- Claude makes small technical choices itself and writes them in the plan's "Approach". A significant one needs an ADR (step 2).
+- "Later" is also an answer: the question is handled as in step 1.
+- Save each answer before writing: behaviour in the spec, a listed question in [open-questions.md](../00-product/open-questions.md), a technical answer in the plan's "Approach". A change to an approved spec is shown to the product owner first.
+- If something unclear comes up while writing, stop and ask.
 
 **Git:** one feature/fix per branch. Claude commits only after the product owner clearly approves. Asking for the next step is not approval.
 
