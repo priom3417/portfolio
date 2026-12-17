@@ -1,7 +1,7 @@
 ---
 doc: plans-index
 status: draft
-updated: YYYY-MM-DD
+updated: 2026-12-17
 ---
 
 # Implementation Plans

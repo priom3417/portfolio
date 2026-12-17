@@ -4,8 +4,8 @@ Product-wide design rules for all surfaces. Each feature's own screens are descr
 
 | File | What it covers | Status |
 |---|---|---|
-| [information-architecture.md](information-architecture.md) | Menus and pages of each surface | draft |
-| [visual-design.md](visual-design.md) | Logo, colors, font, numbers, dates and money, light / dark mode, navigation style, breakpoints | draft |
+| [information-architecture.md](information-architecture.md) | Menus and pages of each surface | approved |
+| [visual-design.md](visual-design.md) | Logo, colors, font, numbers, dates and money, light / dark mode, navigation style, breakpoints | approved |
 | [mockups/](mockups/README.md) | HTML wireframes of screens and app shells | — |
 
 ## Rules
