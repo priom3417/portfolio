@@ -12,7 +12,6 @@ updated: 2026-12-17
 
 | # | Question | Source | Blocks | Decide by | Status | Decision / Link |
 |---|---|---|---|---|---|---|
-| 1 | What are the brand colors and the logo? | [overview §10](overview.md#10-deferred-decisions) | `visual-design.md`, every feature with a public screen | Before MVP | open | — |
 | 2 | What is the domain name? Which addresses do the backend, the Admin Portal and Umami get, e.g. `api.`? The backend is a separate application ([ADR 0001](../03-decisions/0001-separate-website-and-backend.md)). | [overview §10](overview.md#10-deferred-decisions) | MVP launch | Before MVP | open | — |
 | 3 | Which 3–5 projects become case studies, and which of them are confidential? | [overview §10](overview.md#10-deferred-decisions) | MVP launch (content) | Before MVP | open | — |
 | 5 | Which budget ranges does the contact form have at the start, in USD? | [overview §10](overview.md#10-deferred-decisions), [§5.9](overview.md#59-contact) | Contact, `settings-registry.md` | Before MVP | open | — |

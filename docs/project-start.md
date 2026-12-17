@@ -17,7 +17,7 @@ One stage = one review and one commit. Tick a stage in its own commit, after the
 - [x] **S3 — Technology:** `docs/02-architecture/overview.md`, ADRs in `docs/03-decisions/`
 - [x] **S4 — Data, access and rules:** the other documents in `docs/02-architecture/` that this project uses
 - [x] **S5 — Guides:** `coding-standards.md`, `testing-strategy.md` and `review-checklist.md` in `docs/04-guides/`
-- [ ] **S6 — Reference data and design:** files in `docs/05-reference/`, `information-architecture.md` and `visual-design.md` in `docs/07-design/`
+- [x] **S6 — Reference data and design:** files in `docs/05-reference/`, `information-architecture.md` and `visual-design.md` in `docs/07-design/`
 - [ ] **S7a — Roadmap:** `docs/00-product/roadmap.md`
 - [ ] **S7b — Final check:** all documents checked, nothing written except fixes
 

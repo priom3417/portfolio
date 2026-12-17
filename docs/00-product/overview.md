@@ -1,6 +1,6 @@
 ---
 doc: product-overview
-version: 1.0
+version: 1.1
 status: approved
 updated: 2026-12-17
 owner: Priom Bhowmik (product owner)
@@ -717,7 +717,6 @@ Intentionally not decided yet. Do not assume answers. This table lists only the 
 
 | Topic | Decide when |
 |---|---|
-| Brand colors and logo | Before the design starts |
 | Domain name | Before the MVP launch |
 | Which 3–5 projects become case studies, and which are confidential | Before the MVP launch |
 | Budget ranges in the contact form at the start | Before the MVP launch |
