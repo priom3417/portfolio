@@ -22,7 +22,7 @@ _None._
 
 | Needed before | Result | Who |
 |---|---|---|
-| Feature 1 starts | A private GitHub repository, connected to this folder, with `main` pushed. Composer and Docker Desktop are installed ([ADR 0013](../03-decisions/0013-repository-development-and-testing.md)) | Product owner |
+| Feature 1 starts | A public GitHub repository, connected to this folder, with `main` pushed. Composer and Docker Desktop are installed ([ADR 0013](../03-decisions/0013-repository-development-and-testing.md)) | Product owner |
 | Feature 12 starts | The budget ranges ([#5](open-questions.md)) and the points of the law ([#14](open-questions.md)) are decided | Product owner |
 | Feature 19 starts | The domain name ([#2](open-questions.md)) and the Hetzner plan ([#10](open-questions.md)) are decided, the domain is bought, and there are accounts at Hetzner, Resend, Cloudflare and UptimeRobot | Product owner |
 | Feature 20 starts | The case studies are chosen ([#3](open-questions.md)). Their texts and images, the profile texts, the photo, the CV and the text of the Privacy page are ready | Product owner |

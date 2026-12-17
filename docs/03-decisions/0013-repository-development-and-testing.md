@@ -8,8 +8,8 @@ The project has two applications and one developer, who works on Windows with 12
 
 ## Options considered
 **Repository**
-1. **One private GitHub repository** for docs, backend and website. A change in the API and the website is one commit.
-2. **A public repository.** The code itself is proof of skill. Cost: the docs, and any mistake with confidential work, become public.
+1. **One public GitHub repository** for docs, backend and website. A change in the API and the website is one commit. The code itself is proof of skill. Cost: the docs, and any mistake with confidential work, are public.
+2. **One private GitHub repository.** A mistake with confidential work stays private. Cost: nobody can see the code.
 3. **Two repositories.** Cost: each feature needs two branches and two pull requests.
 
 **Local development**
@@ -17,7 +17,7 @@ The project has two applications and one developer, who works on Windows with 12
 2. **Everything in Docker.** Closest to the server. Cost: slow file access on Windows, and more memory.
 
 ## Decision
-One private GitHub repository with `backend/` and `frontend/`. Local development with option 1.
+One public GitHub repository with `backend/` and `frontend/`. Local development with option 1.
 
 | Part | Tests | Style and static checks |
 |---|---|---|
@@ -30,5 +30,5 @@ GitHub Actions runs all tests and checks on Linux for every pull request, with P
 - Differences between Windows and Linux are found in GitHub Actions, not on the server.
 - Composer and Docker Desktop must be installed on the developer's computer. Docker Desktop is free for personal use and small businesses.
 - The end-to-end tests are part of the full test suite of every task, so they cover only the few main flows.
-- Private repositories have a monthly limit of free GitHub Actions minutes.
-- No real client name of a Confidential Project is written in code, tests, docs or commit messages, also in a private repository.
+- Everyone can read the code, the docs and the whole git history. Something that was pushed once counts as published, also after it is deleted.
+- No real client name of a Confidential Project is written in code, tests, docs or commit messages.
