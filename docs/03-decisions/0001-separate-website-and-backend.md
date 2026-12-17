@@ -24,4 +24,4 @@ Option 1.
 - The API never sends hidden fields, such as the client name of a Confidential Project. Next.js must not receive them and then hide them.
 - When a project becomes confidential, its page, image and old-link caches must be cleared immediately, including the image cache of Next.js. Each plan that shows project data must cover this.
 - Support ends: Next.js 16 in October 2027, Laravel 13 in March 2028, Node.js 24 in April 2028, PHP 8.5 in December 2029. Both frameworks need a major upgrade before then.
-- The API needs its own rules: `api-conventions.md`, made in S4.
+- The API needs its own rules: [api-conventions.md](../02-architecture/api-conventions.md).

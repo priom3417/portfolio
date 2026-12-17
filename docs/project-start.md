@@ -1,6 +1,6 @@
 ---
 doc: project-start
-status: draft
+status: done
 updated: 2026-12-17
 ---
 
@@ -19,7 +19,7 @@ One stage = one review and one commit. Tick a stage in its own commit, after the
 - [x] **S5 — Guides:** `coding-standards.md`, `testing-strategy.md` and `review-checklist.md` in `docs/04-guides/`
 - [x] **S6 — Reference data and design:** files in `docs/05-reference/`, `information-architecture.md` and `visual-design.md` in `docs/07-design/`
 - [x] **S7a — Roadmap:** `docs/00-product/roadmap.md`
-- [ ] **S7b — Final check:** all documents checked, nothing written except fixes
+- [x] **S7b — Final check:** all documents checked, nothing written except fixes
 
 ## Optional documents
 

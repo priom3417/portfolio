@@ -40,7 +40,7 @@ From [CLAUDE.md](../../CLAUDE.md) "Non-negotiable product rules", in the same or
 
 - [ ] Is the change free of visitor accounts and payments? ([overview §7](../00-product/overview.md#7-product-boundaries--what-we-will-not-do))
 - [ ] Can the Admin change all content in the Admin Portal without a deployment, with only fixed interface text in the code? ([overview §5.10](../00-product/overview.md#510-admin-portal))
-- [ ] Does every public page in the change have a clear call to action, also when it is empty? ([overview §1](../00-product/overview.md#1-core-concept--never-lose-this))
+- [ ] Does every public page in the change have a clear call to action, also when it is empty? Only a call to action to a page that is not built yet may be missing, as the [roadmap](../00-product/roadmap.md#roadmap) says. ([overview §1](../00-product/overview.md#1-core-concept--never-lose-this))
 - [ ] Is all text in English, with no support for other languages? ([overview §1](../00-product/overview.md#1-core-concept--never-lose-this))
 - [ ] Do the hidden details of a Confidential Project stay out of every page, API response, file link, cache and email? ([overview §5.2](../00-product/overview.md#52-projects-and-case-studies))
 - [ ] Does every new public text, also alt text and URLs, pass the Client Name Check? ([overview §5.10](../00-product/overview.md#510-admin-portal))

@@ -1,66 +1,23 @@
-# SaaS Project Template
+# Priom Bhowmik Portfolio
 
-A starting point for a new SaaS product built with Claude Code, one approved step at a time. It holds documents and commands only. It has no application code and makes no technology choice.
+The personal portfolio website of Priom Bhowmik, a senior backend engineer, with an Admin Portal for its content.
 
-How to use it is in [START-HERE.md](START-HERE.md). The working process for features is in [docs/04-guides/workflow.md](docs/04-guides/workflow.md).
+**Status:** the product and technical documents are written. There is no application code yet.
 
-## The full workflow
-
-```mermaid
-flowchart TD
-    A["Copy the template into a new project"] --> B["Write your idea in idea.md"]
-
-    subgraph OV ["Product overview: one part per session"]
-        direction TB
-        C["/write-overview"] --> D{"Anything still missing or unclear?"}
-        D -- "yes: next round of questions" --> C
-        D -- "no: part done" --> E{"More parts?"}
-        E -- "yes: new session" --> C
-        E -- "no" --> F["overview.md"]
-    end
-
-    B --> C
-    F --> G
-
-    subgraph SP ["Project setup: /start-project, one stage per approval"]
-        direction TB
-        G["S1 Product overview"] --> H["S2 Project guide and terms"]
-        H --> I["S3 Technology"]
-        I --> J["S4 Data, access and rules"]
-        J --> K["S5 Guides"]
-        K --> L["S6 Reference data and design"]
-        L --> M["S7a Roadmap"]
-        M --> N["S7b Final check"]
-    end
-
-    N --> O
-
-    subgraph FB ["Build: repeat for every feature in the roadmap"]
-        direction TB
-        O["/new-feature spec and wireframes"] --> P{"Approved?"}
-        P -- "no: revise" --> O
-        P -- "yes" --> Q["/new-plan small tasks"]
-        Q --> R{"Approved?"}
-        R -- "no: revise" --> Q
-        R -- "yes" --> S["/next-task build and test one task"]
-        S --> T{"Approved?"}
-        T -- "no: fix" --> S
-        T -- "yes" --> U{"More tasks?"}
-        U -- "yes: new session" --> S
-        U -- "no" --> V{"More features?"}
-        V -- "yes" --> O
-    end
-
-    V -- "no" --> W["Launch"]
-```
-
-In every command, Claude asks its questions first and writes only after the answers are clear. Nothing is committed until you approve it.
-
-## What is in the template
-
-| Folder or file | Contents |
+| Part | Technology |
 |---|---|
-| `.claude/commands/` | The five commands |
-| `docs/` | Document templates, in numbered folders from product to design |
-| `CLAUDE_template.md` | The project guide for Claude, copied to CLAUDE.md during setup |
-| `START-HERE.md` | Step-by-step start instructions |
+| Public Website (`frontend/`, created in `project-setup`) | Next.js |
+| API and Admin Portal (`backend/`, created in `project-setup`) | Laravel, Filament |
+
+The full tech stack is in the [architecture overview](docs/02-architecture/overview.md).
+
+## Where to start
+
+| To learn about | Read |
+|---|---|
+| What the product is and why | [Product overview](docs/00-product/overview.md) |
+| What is built next | [Roadmap](docs/00-product/roadmap.md) |
+| How a feature is built | [Workflow](docs/04-guides/workflow.md) |
+| All other documents, the project rules and the commands | [CLAUDE.md](CLAUDE.md) |
+
+The project was started from a template. Its instructions are in [START-HERE.md](START-HERE.md).

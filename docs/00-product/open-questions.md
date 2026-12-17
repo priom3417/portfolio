@@ -22,9 +22,10 @@ updated: 2026-12-17
 | 10 | Which Hetzner plan is available at which price, and in which of the two countries? | [ADR 0005](../03-decisions/0005-hosting-and-deployment.md) | MVP launch | Before MVP | open | Decided: in the EU, Germany or Finland |
 | 11 | Does the free plan of Cal.com allow the calendar inside our site, and support every rule of overview §5.6? Check before v0.2. | [ADR 0012](../03-decisions/0012-call-booking-with-calcom.md) | Call Booking | Post-MVP | open | — |
 | 12 | How are newsletters sent when there are more subscribers than the free plan of Resend allows per day (100 emails)? | [ADR 0008](../03-decisions/0008-email-with-resend.md) | Newsletter | Post-MVP | open | — |
-| 13 | Which web server stands in front of the applications and handles HTTPS? | [ADR 0005](../03-decisions/0005-hosting-and-deployment.md) | `project-setup` | During feature spec | open | — |
+| 13 | Which web server stands in front of the applications and handles HTTPS? | [ADR 0005](../03-decisions/0005-hosting-and-deployment.md) | `production-deployment` | During feature spec | open | — |
 | 14 | What do the GDPR and the Personal Data Protection Act, 2026 of Bangladesh require from this site: consent in the contact form (e.g. a tick box), records, sending data to other countries, reporting a data breach, a representative in the EU? | [security-privacy.md](../02-architecture/security-privacy.md#law) | Contact, Privacy page, MVP launch | Before MVP | open | — |
 | 15 | Which tool makes the documentation of the API? | [api-conventions.md](../02-architecture/api-conventions.md) | `project-setup` | During feature spec | open | — |
+| 16 | How often does the same error send an alert email to the Admin? | [ADR 0011](../03-decisions/0011-error-and-uptime-alerts.md) | `backups-alerts` | During feature spec | open | — |
 
 **Decide by** values:
 
@@ -41,7 +42,7 @@ updated: 2026-12-17
    Never reuse or renumber a number.
 2. Link the exact source section. Set Status to `open`.
 
-Next number: **16**
+Next number: **17**
 
 **Record a decision**
 1. Write the decision where it belongs:

@@ -6,7 +6,7 @@ Scope source: [overview.md §9](overview.md#9-release-scope). Each item is one f
 - **Name:** the name in `code` is the spec and plan file name, e.g. `/new-feature project-setup`.
 - **Size:** S, M or L is an estimate of how complex the feature is. Split anything larger than L.
 - **Admin Portal parts** are built with the feature they belong to.
-- **Menu items, buttons and links** to a page are added by the feature that builds that page.
+- **Menu items, buttons and links** to a page are added by the feature that builds that page. Until then, a page built earlier may miss that call to action, and its spec names what is missing. Before the launch of the MVP, every public page has its call to action.
 - Items only name the scope. The rules are in the linked overview sections.
 - **Numbers** are permanent: a new feature gets the next free number, also if it is built earlier.
 - **Going live:** the MVP goes live as a whole, after feature 20. After that, every feature goes live when it is done and merged, so `main` is always the same as the live site.
@@ -22,7 +22,7 @@ _None._
 
 | Needed before | Result | Who |
 |---|---|---|
-| Feature 1 starts | A private GitHub repository, connected to this folder | Product owner |
+| Feature 1 starts | A private GitHub repository, connected to this folder, with `main` pushed. Composer and Docker Desktop are installed ([ADR 0013](../03-decisions/0013-repository-development-and-testing.md)) | Product owner |
 | Feature 12 starts | The budget ranges ([#5](open-questions.md)) and the points of the law ([#14](open-questions.md)) are decided | Product owner |
 | Feature 19 starts | The domain name ([#2](open-questions.md)) and the Hetzner plan ([#10](open-questions.md)) are decided, the domain is bought, and there are accounts at Hetzner, Resend, Cloudflare and UptimeRobot | Product owner |
 | Feature 20 starts | The case studies are chosen ([#3](open-questions.md)). Their texts and images, the profile texts, the photo, the CV and the text of the Privacy page are ready | Product owner |
@@ -36,7 +36,7 @@ _None._
 - [ ] **6. Website shell** `website-shell` (M): visual design, layout, header, footer, light and dark mode, 404 page, title and description of every page, and the page refresh after a content change, with its warning and "Try again" button. [§4](overview.md#pages-of-the-public-website), [§5.10](overview.md#510-admin-portal). Needs: 2
 
 ### Projects
-- [ ] **7. Projects** `projects` (L): projects as draft or published, Tech Tags, preview, cover image, order, featured mark, changed URLs, and the Projects page with its filters. [§5.2](overview.md#52-projects-and-case-studies). Needs: 5, 6
+- [ ] **7. Projects** `projects` (L): projects as draft or published, Tech Tags, preview, cover image, order, featured mark, changed URLs, and the Projects page with its filters. [§5.2](overview.md#52-projects-and-case-studies). Needs: 4, 5, 6
 - [ ] **8. Case studies** `case-studies` (M): the case study of a project in Markdown, screenshots, diagrams, and the Case Study page. [§5.2](overview.md#52-projects-and-case-studies). Needs: 7
 - [ ] **9. Confidential projects** `confidential-projects` (M): Client Name and Other Client Names, hidden details on every page, API response and file, and the Client Name Check that all later public texts use. [§5.2](overview.md#52-projects-and-case-studies), [§5.10](overview.md#510-admin-portal). Needs: 8
 

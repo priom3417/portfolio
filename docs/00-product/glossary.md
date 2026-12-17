@@ -96,7 +96,7 @@ The full rules are in the linked section of the overview. The meanings here are 
 | Dashboard | The first page of the Admin Portal, with the key numbers of a month. [§5.10](overview.md#510-admin-portal) | `dashboard` |
 | Visit | One visit to the Public Website, counted by the analytics tool | `visit` |
 | Source Page | The page where a CV Download or a Product Click happened | `source_page` |
-| Visitor Data Request | A Visitor's request for a copy or the deletion of their data | `data_request` |
+| Visitor Data Request | A Visitor's request for a copy, a correction or the deletion of their data | `data_request` |
 
 ## Surfaces
 

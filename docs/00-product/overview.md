@@ -80,7 +80,7 @@ None.
 - **Login:** Admin only: email and password, plus two-factor authentication.
 - **Email verification:** Not needed for the admin account.
 - **Age or country limits:** None.
-- **Account deletion and a copy of their data:** The admin account cannot be deleted. Visitors can ask for a copy or the deletion of their data (contact messages, subscriber email, call bookings), and the admin does it. After deletion, nothing is kept, except anonymous numbers (no name or email), existing backups until they expire, copies of sent emails at the email service until they expire (at most 30 days), and a short note of the deletion request for 30 days. The admin also deletes, by hand, the emails of that visitor in their own mailbox, and asks the email service to delete its copies early.
+- **Account deletion, and a copy or correction of their data:** The admin account cannot be deleted. Visitors can ask for a copy, a correction or the deletion of their data (contact messages, subscriber email, call bookings), and the admin does it. After deletion, nothing is kept, except anonymous numbers (no name or email), existing backups until they expire, copies of sent emails at the email service until they expire (at most 30 days), and a short note of the deletion request for 30 days. The admin also deletes, by hand, the emails of that visitor in their own mailbox, and asks the email service to delete its copies early.
 
 ---
 
@@ -108,7 +108,7 @@ There is no User Portal, because visitors have no accounts.
 | **Blog** | The list of posts, and one page per post (§5.7) |
 | **Contact** | Contact form, contact details and the booking calendar (§5.6, §5.9) |
 | **Resume** | The CV as a web page, and the CV download (§5.1) |
-| **Privacy** | Which visitor data the site stores and why, and how a visitor can ask for a copy or the deletion of it (§5.10). Its call to action is a button to the Contact page |
+| **Privacy** | Which visitor data the site stores and why, and how a visitor can ask for a copy, a correction or the deletion of it (§5.10). Its call to action is a button to the Contact page |
 
 Every page has a header with the menu, and a footer with the social links, the link to the Privacy page and, once it is released, the newsletter box. The "Available for work" badge is shown when it is on (§5.1). An address that does not exist shows the 404 page, with buttons to the Home and Projects pages. Which page comes in which release: §9.
 
@@ -562,7 +562,7 @@ Visitors send a message to the owner about a job, freelance work or anything els
 | Privacy note | Below the form: "Your details are used only to reply to you. You can ask for their deletion at any time." There is no tick box. Sending a message never subscribes the visitor to the newsletter | No |
 | Replying | From the admin's own email app. "Reply" on the notification email goes directly to the visitor's address. Replies cannot be sent from the Admin Portal | No |
 | Message status | New, Replied or Archived. Only the admin changes it, by hand, from any status to any other | Yes (per message); the three statuses are fixed |
-| Auto-reply | A short thank-you with "I usually reply within 2 working days". It never contains a copy of the visitor's message, so the form cannot be used to send spam to others. The client name check also runs on this text | Yes (the text) |
+| Auto-reply | A short thank-you that says how soon the owner usually replies. The text at the start is in [settings-registry.md](../02-architecture/settings-registry.md#admin-settings). It never contains a copy of the visitor's message, so the form cannot be used to send spam to others. The client name check also runs on this text | Yes (the text) |
 | IP address | Not saved with the message. Used only to stop spam, and kept for at most 1 hour | No |
 | How long messages are kept | Until the admin deletes them. Nothing is deleted automatically | No |
 | Sending limit | Maximum 3 messages per hour from the same visitor, plus an automatic check against bots | No |
