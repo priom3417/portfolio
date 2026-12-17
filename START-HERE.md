@@ -27,7 +27,7 @@ A template for a new SaaS project that is built with Claude Code, one approved s
 | Command | What you get | You then |
 |---|---|---|
 | `/new-feature <name>` | A feature spec, with wireframes | Review and approve |
-| `/new-plan <name>` | A plan of small tasks | Review and approve |
+| `/new-plan <name>` | A plan of small tasks. With more than 5 tasks, one part per session | Run it again in a new session until every part is written, then review and approve the whole plan |
 | `/next-task <name>` | One task, built and tested | Review and approve. Run it again in a new session, or confirm the next task |
 
 The full process is in [workflow.md](docs/04-guides/workflow.md).

@@ -18,15 +18,21 @@ updated: YYYY-MM-DD
 - **Spec `updated` date used:** YYYY-MM-DD <!-- if the spec changes, follow plan rule 8 in README.md -->
 - **Blocked by:** <!-- open questions this plan depends on, with the tasks they block, e.g. [open question #N](../00-product/open-questions.md#questions) → T3. Write "none" if none -->
 
+## Writing progress
+
+<!-- Only for a plan with more than 5 tasks (plan rule 10 in README.md). Delete this section when the plan is approved. -->
+
+| Part | Tasks | Status | Notes for the next session |
+|---|---|---|---|
+| Outline | all | written | |
+| 1 — <short title> | T1–T4 | not written | |
+
+Status: `not written` · `written`.
+
 ## Approach
 
-<!-- 2–5 sentences: the main technical approach. Link any ADR this needs in ../03-decisions/. No new requirements. -->
-
-## Files to create / change
-
-| File | Create / Change | Why | Task # |
-|---|---|---|---|
-| | | | |
+<!-- 2–5 sentences: the main technical approach. Link any ADR this needs in ../03-decisions/. No new requirements.
+     Below them, list the technical choices and answers that several tasks use. -->
 
 ## Task checklist
 

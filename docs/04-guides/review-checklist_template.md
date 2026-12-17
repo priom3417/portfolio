@@ -31,7 +31,7 @@ updated: YYYY-MM-DD
 ## Scope
 
 - [ ] Does the change do only the work of this task in the plan? ([plan rule 4](../06-plans/README.md#rules))
-- [ ] Are all changed files part of this task (listed in the plan's "Files to create / change", or a doc update the [workflow](workflow.md) asks for)?
+- [ ] Is every changed file needed for the task's "Change" line, or a doc update the [workflow](workflow.md) asks for?
 - [ ] Is everything in the change backed by the approved spec, with no new requirements? ([plan rule 3](../06-plans/README.md#rules), CLAUDE.md rule 5)
 - [ ] Is the task free of any dependency on an `open` question? ([plan rule 6](../06-plans/README.md#rules), [open-questions.md](../00-product/open-questions.md))
 - [ ] Does every screen in the change match the spec's `## UI` section and its approved wireframe? ([design rules](../07-design/README.md#rules))
