@@ -108,9 +108,9 @@ There is no User Portal, because visitors have no accounts.
 | **Blog** | The list of posts, and one page per post (§5.7) |
 | **Contact** | Contact form, contact details and the booking calendar (§5.6, §5.9) |
 | **Resume** | The CV as a web page, and the CV download (§5.1) |
-| **Privacy** | Which visitor data the site stores and why, and how a visitor can ask for a copy or the deletion of it (§5.10) |
+| **Privacy** | Which visitor data the site stores and why, and how a visitor can ask for a copy or the deletion of it (§5.10). Its call to action is a button to the Contact page |
 
-Every page has a header with the menu, and a footer with the social links, the link to the Privacy page and, once it is released, the newsletter box. The "Available for work" badge is shown when it is on (§5.1). An address that does not exist shows the 404 page. Which page comes in which release: §9.
+Every page has a header with the menu, and a footer with the social links, the link to the Privacy page and, once it is released, the newsletter box. The "Available for work" badge is shown when it is on (§5.1). An address that does not exist shows the 404 page, with buttons to the Home and Projects pages. Which page comes in which release: §9.
 
 ### Language and notifications
 
@@ -240,7 +240,7 @@ Visitors see proof of the owner's work: a list of projects, and detailed case st
 - **Fewer than 3 featured projects:** only those are shown. With none, the section on the Home page is hidden.
 - **Deleting a tech tag that a project uses:** not allowed.
 - **Unpublishing a project:** it becomes a draft again, and visitors see the 404 page. A featured project also stops being featured, so its place becomes free.
-- **Deleting a project:** the admin must confirm first. The deletion is permanent and cannot be undone.
+- **Deleting a project:** the admin must confirm first. The deletion is permanent and cannot be undone. For a confidential project, the client name is deleted too, and the confirmation warns that the client name check will no longer look for it.
 
 ### 5.3 Products
 
@@ -562,8 +562,8 @@ Visitors send a message to the owner about a job, freelance work or anything els
 | Privacy note | Below the form: "Your details are used only to reply to you. You can ask for their deletion at any time." There is no tick box. Sending a message never subscribes the visitor to the newsletter | No |
 | Replying | From the admin's own email app. "Reply" on the notification email goes directly to the visitor's address. Replies cannot be sent from the Admin Portal | No |
 | Message status | New, Replied or Archived. Only the admin changes it, by hand, from any status to any other | Yes (per message); the three statuses are fixed |
-| Auto-reply | A short thank-you with "I usually reply within 2 working days". It never contains a copy of the visitor's message, so the form cannot be used to send spam to others | Yes (the text) |
-| IP address | Not saved with the message. Used only for a short time to stop spam | No |
+| Auto-reply | A short thank-you with "I usually reply within 2 working days". It never contains a copy of the visitor's message, so the form cannot be used to send spam to others. The client name check also runs on this text | Yes (the text) |
+| IP address | Not saved with the message. Used only to stop spam, and kept for at most 1 hour | No |
 | How long messages are kept | Until the admin deletes them. Nothing is deleted automatically | No |
 | Sending limit | Maximum 3 messages per hour from the same visitor, plus an automatic check against bots | No |
 | Inbox | Newest first. Filter by status and subject, search by name and email. The admin cannot edit what the visitor wrote. There is no CSV download | No |
@@ -610,15 +610,16 @@ Used by the single admin only. The rules for each kind of content are in §5.1�
 |---|---|---|
 | Forgotten password | A reset link is sent to the login email address and works for 60 minutes. The two-factor code is still needed after the reset | No |
 | Recovery codes | 10 codes are given during setup. Each works once, in place of the two-factor code | No |
-| Failed logins | After 5 failed attempts, login is blocked for 15 minutes, and an email is sent to the login email address | No |
+| Failed logins | After 5 failed attempts from the same IP address, login from that address is blocked for 15 minutes. Login from other addresses still works. An email is sent to the login email address | No |
 | Automatic logout | After 2 hours without activity. There is no "Remember me" | No |
 | Dashboard period | The current month, compared with the previous month. Any earlier month can be chosen | No |
 | Visit numbers | Total visits per month, the 5 most visited pages, and where visitors came from, including the links in job applications. Details are only in the separate analytics tool | No |
 | Visitor data requests | A search by email address shows all messages and the subscription of that person together. The admin can download them in one file, or delete them all at once. Call booking data is deleted separately in the booking service | No |
 | Changing the login email, password or two-factor device | Needs the current password and a two-factor code. A new email address works only after the admin presses the link sent to it. After a change, all other devices are logged out | No |
 | New recovery codes | The admin can make new codes at any time. The old codes then stop working | No |
-| Client name check | Runs on all public text of the site: projects, testimonials, blog posts, profile, experience, education, skills, products, services, packages, work process, FAQ and the Privacy page, on image descriptions (alt text), and on newsletters. Text inside the CV file and inside images is not checked; the admin checks it | No |
+| Client name check | Runs on all public text of the site: projects, testimonials, blog posts, profile, experience, education, skills, products, services, packages, work process, FAQ and the Privacy page, on image descriptions (alt text), on the auto-reply text, and on newsletters. Text inside the CV file and inside images is not checked; the admin checks it | No |
 | How the client name check compares names | It looks for the client name and the other names (§5.2) of every confidential project, also of drafts. It looks for whole words, and capital and small letters are treated as the same | No |
+| Privacy page | The text is checked by the admin before the launch of the MVP. It cannot be saved empty | Yes (the text) |
 | Fixed interface text | Button names, menu items, form labels, errors and messages such as "No projects found" are fixed in the code. The admin cannot change them | No |
 | Title and description for search engines | Made automatically from the content of the page | No |
 | Activity log | None. Only the time and device of the last 10 logins are shown | No |
