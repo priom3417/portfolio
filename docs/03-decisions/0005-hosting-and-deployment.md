@@ -26,4 +26,5 @@ One Hetzner server with 4 GB RAM, managed with Docker Compose. GitHub Actions bu
 - The database, Redis and Umami's database are not reachable from the internet.
 - There is no worldwide CDN. The speed targets of [overview §4](../00-product/overview.md#quality-targets) must be measured on the real server.
 - The owner installs the security updates of the server.
-- Still open: the [server location (#10) and the web server with HTTPS (#13)](../00-product/open-questions.md).
+- The server is in the EU (Germany or Finland), so that visitor data is stored there ([security-privacy.md](../02-architecture/security-privacy.md#third-party-services)).
+- Still open: the [Hetzner plan and exact location (#10) and the web server with HTTPS (#13)](../00-product/open-questions.md).

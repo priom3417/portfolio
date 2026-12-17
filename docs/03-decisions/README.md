@@ -18,3 +18,4 @@ File name: `NNNN-short-title.md` (e.g. `0001-backend-framework.md`). Copy `_temp
 | [0011](0011-error-and-uptime-alerts.md) | Error alerts by our own email, uptime by UptimeRobot | accepted |
 | [0012](0012-call-booking-with-calcom.md) | Call booking with Cal.com | accepted |
 | [0013](0013-repository-development-and-testing.md) | One repository, local development, tests and CI | accepted |
+| [0014](0014-settings-storage.md) | Settings in our own database table | accepted |

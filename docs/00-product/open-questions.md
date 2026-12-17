@@ -20,10 +20,12 @@ updated: 2026-12-17
 | 7 | On which days and hours can calls be booked? Needed before v0.2. | [overview §10](overview.md#10-deferred-decisions), [§5.6](overview.md#56-call-booking) | Call Booking | Post-MVP | open | — |
 | 8 | What are the target numbers for the success metrics? Decide after the first 3 months of results. | [overview §10](overview.md#10-deferred-decisions), [§8](overview.md#8-success-metrics) | — | Post-MVP | open | — |
 | 9 | Which address gets the test email of a newsletter: the login email address or the address for admin notifications? | [overview §5.8](overview.md#58-newsletter) | Newsletter | During feature spec | open | — |
-| 10 | In which country is the server, and which Hetzner plan is available at which price? | [ADR 0005](../03-decisions/0005-hosting-and-deployment.md) | `security-privacy.md`, MVP launch | Before MVP | open | — |
+| 10 | Which Hetzner plan is available at which price, and in which of the two countries? | [ADR 0005](../03-decisions/0005-hosting-and-deployment.md) | MVP launch | Before MVP | open | Decided: in the EU, Germany or Finland |
 | 11 | Does the free plan of Cal.com allow the calendar inside our site, and support every rule of overview §5.6? Check before v0.2. | [ADR 0012](../03-decisions/0012-call-booking-with-calcom.md) | Call Booking | Post-MVP | open | — |
 | 12 | How are newsletters sent when there are more subscribers than the free plan of Resend allows per day (100 emails)? | [ADR 0008](../03-decisions/0008-email-with-resend.md) | Newsletter | Post-MVP | open | — |
 | 13 | Which web server stands in front of the applications and handles HTTPS? | [ADR 0005](../03-decisions/0005-hosting-and-deployment.md) | `project-setup` | During feature spec | open | — |
+| 14 | What do the GDPR and the Personal Data Protection Act, 2026 of Bangladesh require from this site: consent in the contact form (e.g. a tick box), records, sending data to other countries, reporting a data breach, a representative in the EU? | [security-privacy.md](../02-architecture/security-privacy.md#law) | Contact, Privacy page, MVP launch | Before MVP | open | — |
+| 15 | Which tool makes the documentation of the API? | [api-conventions.md](../02-architecture/api-conventions.md) | `project-setup` | During feature spec | open | — |
 
 **Decide by** values:
 
@@ -40,7 +42,7 @@ updated: 2026-12-17
    Never reuse or renumber a number.
 2. Link the exact source section. Set Status to `open`.
 
-Next number: **14**
+Next number: **16**
 
 **Record a decision**
 1. Write the decision where it belongs:

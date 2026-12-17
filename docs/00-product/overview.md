@@ -80,7 +80,7 @@ None.
 - **Login:** Admin only: email and password, plus two-factor authentication.
 - **Email verification:** Not needed for the admin account.
 - **Age or country limits:** None.
-- **Account deletion and a copy of their data:** The admin account cannot be deleted. Visitors can ask for a copy or the deletion of their data (contact messages, subscriber email, call bookings), and the admin does it. After deletion, nothing is kept, except anonymous numbers (no name or email) and existing backups until they expire. The admin also deletes, by hand, the emails of that visitor in their own mailbox.
+- **Account deletion and a copy of their data:** The admin account cannot be deleted. Visitors can ask for a copy or the deletion of their data (contact messages, subscriber email, call bookings), and the admin does it. After deletion, nothing is kept, except anonymous numbers (no name or email), existing backups until they expire, copies of sent emails at the email service until they expire (at most 30 days), and a short note of the deletion request for 30 days. The admin also deletes, by hand, the emails of that visitor in their own mailbox, and asks the email service to delete its copies early.
 
 ---
 
